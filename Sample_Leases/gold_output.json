@@ -1,0 +1,189 @@
+{
+  "document": {
+    "property_label": "SAMPLE - fictional property",
+    "state_supplied": null,
+    "lease_type": "fixed_term",
+    "start_date": "2027-01-01",
+    "end_date": "2027-12-31",
+    "pages_received": 4,
+    "scan_issues": [],
+    "human_review": {
+      "completed_by": "Sample reviewer (fictional)",
+      "date": "2026-11-04",
+      "scope": "Every item checked against the fictional lease pages"
+    }
+  },
+  "key_dates": [
+    {
+      "id": "d1", "label": "Lease starts", "date": "2027-01-01", "recurrence": null, "who_acts": "both",
+      "what_happens": "Lease term begins", "status": "stated", "calculation": null,
+      "calendar": {"include": false, "reminder_days_before": null},
+      "source": {"page": 1, "clause": "2", "quote": "The stated lease term begins January 1, 2027 and ends December 31, 2027."},
+      "reviewer_note": null
+    },
+    {
+      "id": "d2", "label": "Rent due", "date": null, "recurrence": "monthly on day 1", "who_acts": "tenant",
+      "what_happens": "Monthly rent is due", "status": "stated", "calculation": null,
+      "calendar": {"include": false, "reminder_days_before": null},
+      "source": {"page": 1, "clause": "3", "quote": "due on the first calendar day of each month"},
+      "reviewer_note": null
+    },
+    {
+      "id": "d3", "label": "Rent change under Addendum A", "date": "2027-07-01", "recurrence": null, "who_acts": "both",
+      "what_happens": "Addendum A says rent becomes $1,550; the main agreement says $1,500 for the full term",
+      "status": "conflict", "calculation": null,
+      "calendar": {"include": true, "reminder_days_before": 14},
+      "source": {"page": 4, "clause": "15", "quote": "rent is $1,550 beginning July 1, 2027"},
+      "reviewer_note": "The two documents disagree. Confirm which one governs before relying on either amount."
+    },
+    {
+      "id": "d4", "label": "Renewal notice date", "date": "2027-11-01", "recurrence": null, "who_acts": "both",
+      "what_happens": "Written notice if a party wants to discuss renewal",
+      "status": "check", "calculation": "2027-12-31 minus 60 calendar days = 2027-11-01. The lease does not say whether notice must be sent or received by this date.",
+      "calendar": {"include": true, "reminder_days_before": 14},
+      "source": {"page": 3, "clause": "9", "quote": "should provide written notice at least 60 days before the stated expiration date"},
+      "reviewer_note": "Treat 2027-11-01 as the safe date and send earlier. The wording says 'should', which may not be mandatory."
+    },
+    {
+      "id": "d5", "label": "Lease ends", "date": "2027-12-31", "recurrence": null, "who_acts": "both",
+      "what_happens": "Lease term ends", "status": "stated", "calculation": null,
+      "calendar": {"include": true, "reminder_days_before": 60},
+      "source": {"page": 1, "clause": "2", "quote": "ends December 31, 2027"},
+      "reviewer_note": null
+    }
+  ],
+  "money_terms": [
+    {
+      "id": "m1", "item": "Monthly rent (main agreement)", "amount_usd": 1500, "basis": "flat",
+      "due_rule": "first calendar day of each month", "status": "conflict",
+      "source": {"page": 1, "clause": "3", "quote": "The fictional monthly rent is $1,500, due on the first calendar day of each month."},
+      "reviewer_note": "Conflicts with Addendum A (see next row)."
+    },
+    {
+      "id": "m2", "item": "Monthly rent per Addendum A", "amount_usd": 1550, "basis": "flat",
+      "due_rule": "from 2027-07-01", "status": "conflict",
+      "source": {"page": 4, "clause": "15", "quote": "rent is $1,550 beginning July 1, 2027"},
+      "reviewer_note": "Conflicts with the main agreement's $1,500 for the full term."
+    },
+    {
+      "id": "m3", "item": "Late fee", "amount_usd": 75, "basis": "flat",
+      "due_rule": "one time, if rent is unpaid five calendar days after the due date", "status": "stated",
+      "source": {"page": 1, "clause": "4", "quote": "a one-time late fee of $75"},
+      "reviewer_note": null
+    },
+    {
+      "id": "m4", "item": "Security deposit", "amount_usd": 1500, "basis": "flat",
+      "due_rule": null, "status": "stated",
+      "source": {"page": 2, "clause": "5", "quote": "The fictional security deposit is $1,500."},
+      "reviewer_note": null
+    },
+    {
+      "id": "m5", "item": "Pet fee", "amount_usd": 250, "basis": "flat",
+      "due_rule": "one time; one approved cat", "status": "stated",
+      "source": {"page": 2, "clause": "6", "quote": "a one-time pet fee of $250"},
+      "reviewer_note": null
+    },
+    {
+      "id": "m6", "item": "Returned-payment fee", "amount_usd": null, "basis": null,
+      "due_rule": null, "status": "not_found",
+      "source": {"page": null, "clause": null, "quote": null},
+      "reviewer_note": null
+    }
+  ],
+  "landlord_tasks": [
+    {
+      "id": "t1", "task": "Maintain major building systems", "due_rule_or_date": null, "status": "stated",
+      "source": {"page": 2, "clause": "7", "quote": "The landlord is assigned responsibility for maintaining major building systems."},
+      "reviewer_note": null
+    },
+    {
+      "id": "t2", "task": "Provide water service for the building", "due_rule_or_date": null, "status": "stated",
+      "source": {"page": 3, "clause": "10", "quote": "The landlord is responsible for the fictional building's water service."},
+      "reviewer_note": null
+    },
+    {
+      "id": "t3", "task": "Give notice before non-emergency entry", "due_rule_or_date": "period not stated", "status": "check",
+      "source": {"page": 2, "clause": "8", "quote": "The landlord will provide notice before non-emergency entry."},
+      "reviewer_note": "No notice period is given. Check your state's rules before entering."
+    },
+    {
+      "id": "t4", "task": "Decide on any tenant request to sublet (written consent is required)", "due_rule_or_date": null, "status": "stated",
+      "source": {"page": 3, "clause": "12", "quote": "The tenant may not sublet the premises without the landlord's prior written consent."},
+      "reviewer_note": null
+    }
+  ],
+  "flags": [
+    {
+      "id": "f1", "type": "conflict",
+      "description": "Rent conflict: the main agreement states $1,500 for the full term, but Addendum A states $1,550 from 2027-07-01.",
+      "source": {"page": 4, "clause": "15", "quote": "rent is $1,550 beginning July 1, 2027"},
+      "reviewer_note": null
+    },
+    {
+      "id": "f2", "type": "unclear",
+      "description": "Entry: the lease requires notice before non-emergency entry but gives no time period.",
+      "source": {"page": 2, "clause": "8", "quote": "The landlord will provide notice before non-emergency entry."},
+      "reviewer_note": null
+    },
+    {
+      "id": "f3", "type": "unclear",
+      "description": "Renewal notice: the lease does not say whether notice must be sent or received by the deadline, and 'should provide' may not be mandatory.",
+      "source": {"page": 3, "clause": "9", "quote": "should provide written notice at least 60 days before the stated expiration date"},
+      "reviewer_note": null
+    },
+    {
+      "id": "f4", "type": "missing",
+      "description": "Early termination: the clause gives no procedure, fee or notice period.",
+      "source": {"page": 4, "clause": "13", "quote": "Either party may end this agreement early under conditions to be agreed."},
+      "reviewer_note": null
+    },
+    {
+      "id": "f5", "type": "unclear",
+      "description": "Notices: must be in writing, but the lease gives no delivery address or method (mail, email, hand delivery).",
+      "source": {"page": 4, "clause": "14", "quote": "Notices under this document must be in writing."},
+      "reviewer_note": null
+    },
+    {
+      "id": "f6", "type": "missing",
+      "description": "No renters insurance requirement found in the lease.",
+      "source": {"page": null, "clause": null, "quote": null},
+      "reviewer_note": null
+    },
+    {
+      "id": "f7", "type": "missing",
+      "description": "No holdover terms (staying past the end date) found in the lease.",
+      "source": {"page": null, "clause": null, "quote": null},
+      "reviewer_note": null
+    }
+  ],
+  "state_law_topics": [
+    {
+      "topic": "Security deposit return",
+      "reason_from_lease": "The lease sets a $1,500 deposit and says deductions are 'subject to applicable law' but gives no return deadline.",
+      "related_clause": "5",
+      "source_url": "https://example.com/fictional-state-statute",
+      "date_checked": "2026-11-04",
+      "human_verified": true,
+      "reviewer_note": "Sample only: placeholder link, not a real statute."
+    },
+    {
+      "topic": "Landlord entry notice",
+      "reason_from_lease": "The lease requires notice before entry but gives no time period.",
+      "related_clause": "8",
+      "source_url": "https://example.com/fictional-state-statute",
+      "date_checked": "2026-11-04",
+      "human_verified": true,
+      "reviewer_note": "Sample only: placeholder link, not a real statute."
+    },
+    {
+      "topic": "Late fee limits",
+      "reason_from_lease": "The lease charges a one-time $75 late fee after five calendar days.",
+      "related_clause": "4",
+      "source_url": "https://example.com/fictional-state-statute",
+      "date_checked": "2026-11-04",
+      "human_verified": true,
+      "reviewer_note": "Sample only: placeholder link, not a real statute."
+    }
+  ],
+  "reviewer_questions": []
+}

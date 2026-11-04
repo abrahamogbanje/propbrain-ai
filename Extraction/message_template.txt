@@ -1,0 +1,7 @@
+STATE: {{state, or "not provided"}}
+TODAY: {{yyyy-mm-dd}}
+SOURCE: {{digital PDF | scanned and OCR'd | phone photos}}
+PAGES EXPECTED: {{number}}
+
+LEASE TEXT (page markers look like [[PAGE 3]]):
+{{paste the redacted lease text here}}

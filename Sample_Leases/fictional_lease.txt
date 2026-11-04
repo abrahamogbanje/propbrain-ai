@@ -1,0 +1,41 @@
+[[PAGE 1]]
+FICTIONAL TRAINING DOCUMENT - NOT A LEGAL LEASE
+Synthetic test fixture for PropBrain extraction experiments. Never sign or use this document for a real tenancy.
+RESIDENTIAL RENTAL AGREEMENT - FICTIONAL EXAMPLE
+All names, addresses, amounts and terms below are invented for software testing. This document is intentionally simplified and may not reflect any state's law.
+1. Parties and premises
+For this fictional example only, the landlord is called LANDLORD A and the tenant is called TENANT B. The fictional premises are 100 Example Street, Sample City, Example State 00000.
+2. Term
+The stated lease term begins January 1, 2027 and ends December 31, 2027. Any renewal must be agreed in a written document signed by both parties.
+3. Rent
+The fictional monthly rent is $1,500, due on the first calendar day of each month. Payment instructions are intentionally omitted from this test document.
+4. Late payment
+If rent remains unpaid for five calendar days after the due date, the document states a one-time late fee of $75. This is a synthetic clause and makes no claim about legal enforceability.
+[[PAGE 2]]
+5. Security deposit
+The fictional security deposit is $1,500. The document says deductions may be made for unpaid rent or damage beyond ordinary wear, subject to applicable law.
+6. Pets
+One approved domestic cat is permitted. The fictional agreement lists a one-time pet fee of $250.
+7. Maintenance
+The tenant must keep the premises reasonably clean and promptly report repair needs. The landlord is assigned responsibility for maintaining major building systems.
+8. Entry
+The landlord will provide notice before non-emergency entry.
+[[PAGE 3]]
+9. Renewal notice
+A party wishing to discuss renewal should provide written notice at least 60 days before the stated expiration date.
+10. Utilities
+The tenant is responsible for electricity and internet. The landlord is responsible for the fictional building's water service.
+11. Alterations
+The tenant must obtain written permission before making material alterations to the premises.
+12. Subletting
+The tenant may not sublet the premises without the landlord's prior written consent.
+[[PAGE 4]]
+13. Early termination
+Either party may end this agreement early under conditions to be agreed.
+14. Notices
+Notices under this document must be in writing.
+15. Addendum A
+A separate fictional addendum says rent is $1,550 beginning July 1, 2027, while the main agreement states $1,500 for the full term.
+16. Signatures
+Signature lines are intentionally omitted. This is not an executable contract.
+END OF FICTIONAL TRAINING FIXTURE - NOT FOR SIGNATURE OR REAL-WORLD USE

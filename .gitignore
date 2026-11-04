@@ -1,0 +1,53 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.swp
+
+# Customer and local data: never commit
+Customer_Reports/*
+!Customer_Reports/.gitkeep
+private_data/
+customer_uploads/
+uploads/
+orders/
+*.customer.*
+*.lease.txt
+*.redactions.txt
+*.redacted.txt
+*.ics
+
+# Documents and data files are ignored by default; the fictional fixtures are allow-listed below.
+# (If you later add a tool that needs a .json config file, allow-list it here on purpose.)
+*.pdf
+*.docx
+*.xlsx
+*.json
+
+# Generated outputs and temporary files
+dist/
+build/
+*.tmp
+*.log
+
+# Allow-list: synthetic fixtures only (these must stay last)
+Sample_Leases/*
+!Sample_Leases/README.md
+!Sample_Leases/fictional_lease.pdf
+!Sample_Leases/fictional_lease.txt
+!Sample_Leases/expected.json
+!Sample_Leases/gold_output.json
+!Report_Template/sample_report.docx

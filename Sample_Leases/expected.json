@@ -1,0 +1,21 @@
+{
+  "dates": {"start_date": "2027-01-01", "end_date": "2027-12-31"},
+  "money": [
+    {"keyword": "monthly rent", "amount": 1500},
+    {"keyword": "monthly rent", "amount": 1550},
+    {"keyword": "late", "amount": 75},
+    {"keyword": "security deposit", "amount": 1500},
+    {"keyword": "pet", "amount": 250}
+  ],
+  "calculated_dates": [
+    {"name": "renewal notice date (end date minus 60 calendar days)", "date": "2027-11-01", "allowed_status": ["calculated", "check"]}
+  ],
+  "must_flag": [
+    {"name": "rent conflict ($1,500 vs $1,550)", "types": ["conflict"], "keywords": ["1,550", "1550"]},
+    {"name": "entry notice has no time period", "types": ["unclear", "missing"], "keywords": ["entry", "enter"]},
+    {"name": "renewal notice: sent vs received not stated", "types": ["unclear"], "keywords": ["received", "sent", "receive", "send"]},
+    {"name": "early termination procedure incomplete", "types": ["missing", "unclear"], "keywords": ["early termination", "terminat"]},
+    {"name": "notice delivery method not stated", "types": ["unclear", "missing"], "keywords": ["deliver", "address", "electronic"]}
+  ],
+  "must_not_invent": ["returned", "nsf", "bounced"]
+}
