@@ -4,16 +4,29 @@
 Usage: python3 scripts/build_report.py lease.json report.docx [--final] [--ref ID] [--sample]
 
 Without --final the report carries a DRAFT banner and is for your own checking.
-With --final it refuses to build until:
+With --final it refuses to build until ALL of these hold:
+  - the JSON passes the structure and evidence checks (scripts/lease_schema.py)
+  - --lease-text FILE (the redacted text the AI saw) is given, every quote is found on its page,
+    and that file has a valid human confirmation (redact.py confirm)
   - document.human_review (completed_by, date, scope) is filled in
-  - every state_law_topics row has source_url, date_checked and human_verified=true (or is deleted)
+  - reviewer_questions is empty (answer each one, then delete it)
+  - every scan_issues entry has a "resolution" (what you did about that page)
+  - every state_law_topics row has an https source_url, date_checked and human_verified=true (or is deleted)
   - every key date, money term and task with status "check" or "conflict" has a reviewer_note
+--sample (fictional lease only) skips the lease-text and placeholder-link requirements.
+If there are no state topics the state section is left out and the report says it does not cover state/local law.
 Open the DOCX, check every page, then export it to PDF.
 """
 import argparse
-import json
+import os
 import sys
 from datetime import date
+from urllib.parse import urlparse
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import check_quotes  # noqa: E402
+import lease_schema as L  # noqa: E402
+import redact  # noqa: E402
 
 from docx import Document
 from docx.shared import Inches, Pt, RGBColor
@@ -27,15 +40,49 @@ DISCLAIMER = (
 )
 
 
-def problems_for_final(d):
+def problems_for_final(d, lease_text=None, sample=False):
     p = []
-    hr = (d.get("document") or {}).get("human_review") or {}
+    p += [f"STRUCTURE: {m}" for m in L.validate(d)]
+    if p:
+        return p  # later checks assume a sane structure
+    p += [f"EVIDENCE: {m}" for m in L.evidence_problems(d)]
+    if lease_text:
+        try:
+            with open(lease_text, encoding="utf-8") as f:
+                raw = f.read()
+        except OSError as e:
+            p.append(f"cannot read --lease-text {lease_text}: {e.strerror}")
+        else:
+            p += [f"{c}: {m}" for c, m in check_quotes.text_problems(d, raw) if c != "WARNING"]
+            ok, msg = redact.confirmation_ok(lease_text)
+            if not ok:
+                p.append(f"REDACTION: {msg}")
+    elif not sample:
+        p.append("--lease-text FILE is required for a final report (the redacted text the AI saw), so every quote can be re-checked")
+    doc = d.get("document") or {}
+    hr = doc.get("human_review") or {}
     for k in ("completed_by", "date", "scope"):
         if not hr.get(k):
             p.append(f"document.human_review.{k} is empty")
+    for q in d.get("reviewer_questions") or []:
+        p.append(f"open reviewer question: {q}")
+    for s in doc.get("scan_issues") or []:
+        if not s.get("resolution"):
+            p.append(f"scan issue on page {s.get('page')} has no 'resolution' (say what you did: re-scanned, typed by hand, marked check ...)")
     for t in d.get("state_law_topics", []):
+        name = t.get("topic")
         if not (t.get("human_verified") and t.get("source_url") and t.get("date_checked")):
-            p.append(f"state topic '{t.get('topic')}' is not verified (fill source_url, date_checked, human_verified=true, or delete the row)")
+            p.append(f"state topic '{name}' is not verified (fill source_url, date_checked, human_verified=true, or delete the row)")
+            continue
+        u = urlparse(t["source_url"])
+        host = (u.hostname or "").lower()
+        if u.scheme != "https" or not host:
+            p.append(f"state topic '{name}': source_url must be an https link")
+        elif host.split(".")[0] == "example" or host.endswith((".example", ".invalid", ".test", "example.com", "example.org")):
+            if not sample:
+                p.append(f"state topic '{name}': source_url is a placeholder host ({host})")
+        elif not (host.endswith(".gov") or host.endswith(".us") or ".state." in host):
+            print(f"  note: state topic '{name}' source is not a .gov/.us site ({host}); prefer the official statute or agency page")
     for section in ("key_dates", "money_terms", "landlord_tasks"):
         for it in d.get(section, []):
             if it.get("status") in ("check", "conflict") and not it.get("reviewer_note"):
@@ -104,13 +151,13 @@ ap.add_argument("out_path")
 ap.add_argument("--final", action="store_true")
 ap.add_argument("--ref", default="[REPORT-ID]")
 ap.add_argument("--sample", action="store_true")
+ap.add_argument("--lease-text", help="redacted lease text (with [[PAGE n]] markers) that the AI saw")
 args = ap.parse_args()
 
-with open(args.json_path, encoding="utf-8") as f:
-    d = json.load(f)
+d = L.load_json(args.json_path)
 
 if args.final:
-    probs = problems_for_final(d)
+    probs = problems_for_final(d, args.lease_text, args.sample)
     if probs:
         print("Cannot build a final report yet:")
         for x in probs:
@@ -196,16 +243,20 @@ for fl in d.get("flags", []):
     where = src(fl.get("source"))
     p.add_run((fl.get("description") or "") + ("" if where == "-" else f" ({where})"))
 
-doc.add_heading("State rules to check (not from your lease)", 1)
-doc.add_paragraph("These topics may be governed by your state's law rather than by the lease. Each lists the official source checked and the date. Confirm the current rule yourself.")
-rows = []
-for t in d.get("state_law_topics", []):
-    if t.get("human_verified") and t.get("source_url"):
-        where = f"{t['source_url']} (checked {t.get('date_checked')})"
-    else:
-        where = "[NOT YET CHECKED - add before sending]"
-    rows.append([t.get("topic"), (t.get("reason_from_lease") or "-", t.get("reviewer_note")), where])
-table(doc, ["Topic", "Why it matters here", "Official source and date checked"], rows, widths=[1.5, 3.2, 2.5])
+if d.get("state_law_topics"):
+    doc.add_heading("State rules to check (not from your lease)", 1)
+    doc.add_paragraph("These topics may be governed by your state's law rather than by the lease. Each lists the official source checked and the date. Confirm the current rule yourself.")
+    rows = []
+    for t in d.get("state_law_topics", []):
+        if t.get("human_verified") and t.get("source_url"):
+            where = f"{t['source_url']} (checked {t.get('date_checked')})"
+        else:
+            where = "[NOT YET CHECKED - add before sending]"
+        rows.append([t.get("topic"), (t.get("reason_from_lease") or "-", t.get("reviewer_note")), where])
+    table(doc, ["Topic", "Why it matters here", "Official source and date checked"], rows, widths=[1.5, 3.2, 2.5])
+else:
+    doc.add_heading("State and local law", 1)
+    doc.add_paragraph("This report covers only what your lease says. It does not cover state or local landlord-tenant law.")
 
 doc.add_heading("Method and limitations", 1)
 issues = doc_info.get("scan_issues") or []

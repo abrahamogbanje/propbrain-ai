@@ -51,3 +51,6 @@ Sample_Leases/*
 !Sample_Leases/expected.json
 !Sample_Leases/gold_output.json
 !Report_Template/sample_report.docx
+*.confirmed
+.upgrade_backup/
+!Extraction/blank_output.json

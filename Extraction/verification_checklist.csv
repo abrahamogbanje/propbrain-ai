@@ -23,3 +23,8 @@ Delivery,Final PDF visually inspected,Every page opened,NOT STARTED,
 Delivery,Calendar file imported into a test calendar,Dates and reminders correct,NOT STARTED,
 Delivery,Files sent through an access-controlled method,Delivery record,NOT STARTED,
 Delivery,Customer files deleted on schedule,Deletion date recorded,NOT STARTED
+Redaction,Read the full redacted text and ran redact.py confirm,Confirmation file matches the text sent to the AI,NOT STARTED,
+Evidence,Every date and amount matches its quote AND the page image,check_quotes.py clean plus page images,NOT STARTED,
+Scans,Every scan_issues entry has a resolution,Resolution text in the JSON,NOT STARTED,
+Review,All reviewer_questions answered and removed,Empty reviewer_questions list,NOT STARTED,
+Delivery,Delivered within the promised time (or customer told the new time),Timestamps,NOT STARTED,

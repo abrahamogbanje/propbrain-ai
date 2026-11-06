@@ -66,3 +66,13 @@ The pre-commit hook will refuse the commit if a customer-data path, calendar fil
 - Never commit real leases, outputs, reports, calendar files or API keys. Use environment variables for keys.
 - Deleting a file in a later commit does not remove it from history. If private data is committed, stop, rotate any exposed keys, and remove it from history (for example with `git filter-repo`) before anyone else clones. If unsure, delete the repository and recreate it.
 - Tag prompt versions that scored well: `git tag prompt-v0.1 && git push --tags`.
+
+<!-- propbrain-v2.1 -->
+## v2.1: hooks and privacy checks
+
+- Git does **not** copy hooks when you clone. In every clone run: `bash scripts/enable_hooks.sh` (the selftest fails if you forget).
+- `pre-commit` blocks customer paths, document/image/data files outside an allow-list, lease page markers, API keys and SSN-like numbers.
+- `pre-push` verifies the remote is **private** (fail-closed: if it cannot tell, it blocks) and re-checks every commit being pushed, which also catches `git commit --no-verify`.
+- Check by hand any time: `bash scripts/verify_private.sh`.
+- Non-GitHub remote you are sure is private: `git config propbrain.privateConfirmed <remote-url>`.
+- Knowingly pushing a public repo (no customer data, ever): `git config propbrain.allowPublic true`.

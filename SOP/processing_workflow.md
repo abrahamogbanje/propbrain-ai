@@ -87,3 +87,14 @@ If a document goes to the wrong recipient, is exposed publicly, or is processed 
 - Keep the necessary incident details without spreading the document.
 - Notify the affected customer.
 - Find the cause and fix it before accepting more documents.
+
+<!-- propbrain-v2.1 -->
+## v2.1 changes (these override the steps above where they differ)
+
+- **Step 4:** `pdf_to_text.py` now exits with code 2 when a page is blank, scanned or garbled. Do not continue: OCR the file or follow `SOP/manual_fallback.md`.
+- **Step 5:** `redact.py apply` fails closed (no rules, unmatched rule, or leftover emails/phones/IDs/addresses stop it and nothing is written). Read the whole redacted file, then run `python3 scripts/redact.py confirm lease.redacted.txt`. Editing the file afterwards cancels the confirmation.
+- **Step 7:** `check_quotes.py` now also checks structure and evidence: every stated/calculated/conflict item needs a 3-25 word quote on a real page, and its date/amount must appear in that quote.
+- **Step 8:** answer every entry in `reviewer_questions`, then delete it; give every `scan_issues` entry a `resolution`; state-topic links must be https (placeholder links are rejected).
+- **Step 9:** the final build is `python3 scripts/build_report.py lease.json report.docx --final --lease-text lease.redacted.txt --ref 001`. It re-checks quotes against that file and requires its redaction confirmation.
+- If the state-topics list is empty, the report says it does not cover state/local law (recommended for v1).
+- Scope and promises: `docs/service_scope.md`. Data handling: `docs/data_handling.md`.

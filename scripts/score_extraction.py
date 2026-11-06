@@ -3,22 +3,23 @@
 
 Usage: python3 scripts/score_extraction.py Sample_Leases/expected.json output.json [--raw]
 
---raw adds checks that apply to unedited model output: human fields left empty and
+--raw adds checks that apply to unedited model output: evidence rules, human fields left empty and
 state topics left unverified. Do not use --raw on a human-reviewed file.
 Exit code 1 if any check fails. Run your prompt several times: a good prompt passes every time.
 """
-import json
+import os
 import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import lease_schema as L  # noqa: E402
 
 args = [a for a in sys.argv[1:] if not a.startswith("--")]
 raw = "--raw" in sys.argv
 if len(args) != 2:
     sys.exit("Usage: score_extraction.py expected.json output.json [--raw]")
 
-with open(args[0], encoding="utf-8") as f:
-    exp = json.load(f)
-with open(args[1], encoding="utf-8") as f:
-    cand = json.load(f)
+exp = L.load_json(args[0])
+cand = L.load_json(args[1])
 
 fails = 0
 
@@ -29,6 +30,15 @@ def check(name, ok, detail=""):
     if not ok:
         fails += 1
 
+
+_struct = L.validate(cand)
+check("JSON structure is valid", not _struct, "; ".join(_struct[:3]))
+if _struct:
+    print(f"\n{fails} check(s) failed.")
+    sys.exit(1)
+if raw:
+    _ev = L.evidence_problems(cand)
+    check("evidence rules (quotes, amounts, dates)", not _ev, "; ".join(_ev[:3]))
 
 doc = cand.get("document") or {}
 for k, v in exp.get("dates", {}).items():

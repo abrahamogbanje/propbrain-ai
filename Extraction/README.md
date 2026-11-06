@@ -34,3 +34,9 @@ python3 scripts/score_extraction.py Sample_Leases/expected.json your_output.json
 ```
 
 Run it three times on the same lease. If results differ between runs, treat the prompt as unreliable until they match.
+
+<!-- propbrain-v2.1 -->
+## v2.1 notes
+
+- `Extraction/blank_output.json` is an empty, valid skeleton for the manual route (`SOP/manual_fallback.md`).
+- Rules enforced by `scripts/lease_schema.py`: stated/calculated/conflict items need `source.page` and a 3-25 word `source.quote`; money amounts and dates must appear in the quote; `not_found` items stay empty; calculated dates need a `calculation`; any `conflict` item needs a `conflict` flag.

@@ -1,0 +1,18 @@
+{
+  "document": {
+    "property_label": null,
+    "state_supplied": null,
+    "lease_type": null,
+    "start_date": null,
+    "end_date": null,
+    "pages_received": 1,
+    "scan_issues": [],
+    "human_review": {"completed_by": null, "date": null, "scope": null}
+  },
+  "key_dates": [],
+  "money_terms": [],
+  "landlord_tasks": [],
+  "flags": [],
+  "state_law_topics": [],
+  "reviewer_questions": []
+}

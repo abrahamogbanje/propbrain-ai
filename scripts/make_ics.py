@@ -8,17 +8,22 @@ repeating events if the customer wants them. Items that are not "stated" or "cal
 produce a warning, because the date they carry still needs the reviewer's note.
 Import the file into a test calendar before sending it.
 """
-import json
+import os
 import re
 import sys
 import uuid
 from datetime import date, datetime, timedelta, timezone
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import lease_schema as L  # noqa: E402
+
 if len(sys.argv) != 3:
     sys.exit("Usage: make_ics.py lease.json calendar.ics")
 
-with open(sys.argv[1], encoding="utf-8") as f:
-    data = json.load(f)
+data = L.load_json(sys.argv[1])
+_probs = L.validate(data)
+if _probs:
+    sys.exit("ERROR: the JSON has structure problems (run check_quotes.py): " + "; ".join(_probs[:3]))
 label = (data.get("document") or {}).get("property_label") or "Rental"
 
 

@@ -1,31 +1,15 @@
 #!/usr/bin/env bash
-# Blocks commits that contain customer-data locations, calendar files, or secret-looking strings.
-# Bypassing it with --no-verify defeats the point; read `git status` instead.
+# Blocks commits containing customer data, document/image/data files outside the allow-list,
+# lease text, or secret-looking strings. Bypassing with --no-verify is caught again by pre-push.
 set -euo pipefail
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# shellcheck source=lib.sh
+. "$HERE/lib.sh"
 
-staged="$(git diff --cached --name-only --diff-filter=ACMR)"
-[[ -z "$staged" ]] && exit 0
-problems=0
-
-while IFS= read -r f; do
-  case "$f" in
-    Customer_Reports/.gitkeep) ;;
-    Customer_Reports/*|*.customer.*|*.lease.txt|*.redactions.txt|*.redacted.txt|private_data/*|customer_uploads/*|uploads/*|orders/*)
-      echo "BLOCKED: $f is in a customer-data location"; problems=1 ;;
-    *.ics)
-      echo "BLOCKED: $f (calendar files can contain property details)"; problems=1 ;;
-  esac
-done <<< "$staged"
-
-added="$(git diff --cached -U0 --no-color | grep '^+' | grep -v '^+++' || true)"
-if grep -Eq '(sk-[A-Za-z0-9_-]{20,}|AIza[0-9A-Za-z_-]{30,}|-----BEGIN [A-Z ]*PRIVATE KEY-----)' <<< "$added"; then
-  echo "BLOCKED: staged changes look like they contain an API key or private key"; problems=1
-fi
-if grep -Eq '\b[0-9]{3}-[0-9]{2}-[0-9]{4}\b' <<< "$added"; then
-  echo "BLOCKED: staged changes contain an SSN-like number"; problems=1
-fi
-
-if [[ $problems -ne 0 ]]; then
-  echo "Commit refused. Unstage the file(s) with: git restore --staged <file>"
+bad=0
+git diff --cached --name-only --diff-filter=ACMR | pb_check_paths || bad=1
+git diff --cached -U0 --no-color --diff-filter=ACMR | pb_check_diff || bad=1
+if [[ $bad -ne 0 ]]; then
+  echo "Commit refused. Unstage with: git restore --staged <file>"
   exit 1
 fi

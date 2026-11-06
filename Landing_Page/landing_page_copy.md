@@ -1,14 +1,14 @@
-# PropBrain - Landing Page Draft
+# PropBrain AI - Landing Page Copy
 
-Text in [brackets] is yours to fill. Publish only claims that are true on the day you publish.
+Text in [brackets] is still yours to fill. Publish only claims that are true on the day you publish.
 
 ## Hero
 
 ### Every deadline and dollar in your lease, on one page.
 
-For landlords who manage their own rentals. Send me your lease. You get a short report and a calendar file for your phone: renewal and notice dates, rent, deposit and fees, and your to-do list. Every item points to the page and clause it came from.
+For landlords who manage their own rentals. Send your lease. You get a short report and a calendar file for your phone: renewal and notice dates, rent, deposit and fees, and your to-do list. Every item points to the page and clause it came from.
 
-**$19 per lease** [introductory price]
+**$19 per lease** (introductory price)
 
 [Get my lease report - $19]  (link this to a payment page)
 
@@ -23,13 +23,12 @@ Renewal windows, notice periods, fees and your own obligations are spread across
 - **Your to-do list:** what the lease requires you to do
 - **Page and clause for every item**, so you can check it in seconds
 - **Flags:** anything unclear, missing or contradictory, marked instead of guessed
-- **State topics to verify:** the kinds of state rules that may apply, each with the official source a human checked
 
 ## How it works
 
 1. **Pay and upload:** send a readable lease PDF (remove names and account numbers if you can).
-2. **Checked:** I extract the details with AI, then check each date and amount against your lease myself.
-3. **Receive:** a report PDF and a calendar file by email within [24] hours.
+2. **Checked:** the details are extracted with AI, then each date and amount is checked against your lease by a person.
+3. **Receive:** a report PDF and a calendar file by email within 48 hours after we receive your complete, readable lease.
 
 ## See a sample
 
@@ -39,14 +38,22 @@ Renewal windows, notice periods, fees and your own obligations are spread across
 
 You can. This is the checked version: one clean report, every item tied to its page and clause, uncertain items marked, and dates already in calendar format. If you prefer to do it yourself, that is fine.
 
-## Price and refund
+## Price, delivery and refunds
 
-$19 for one English-language residential lease of up to [30] pages, in [list of states]. [Refund policy: say exactly what you will do, for example "full refund within 7 days if the report isn't useful".]
+**Price:** $19 per lease (introductory price).
+
+**Delivery:** Receive your human-checked lease report and calendar file within 48 hours after we receive your complete, readable lease.
+
+**Accepted documents:** English-language US residential leases of up to 20 pages. All contractual summaries are based on the document supplied. State-specific legal analysis is not included.
+
+**Refund policy:** You may request a full refund before document processing begins. If PropBrain cannot deliver the agreed report, you will receive a full refund.
 
 ## Important limitations
 
-PropBrain is an administrative document-summary service, not a law firm. Reports do not give legal advice, decide whether a clause is enforceable, or certify compliance with federal, state or local law. Reports are AI-assisted and human-checked, and may still contain errors. Check dates and amounts against your original lease. Ask a qualified attorney about legal questions.
+PropBrain AI is an administrative document-summary service, not a law firm. Reports do not give legal advice, decide whether a clause is enforceable, or certify compliance with federal, state or local law. Reports are AI-assisted and human-checked, and may still contain errors. Check dates and amounts against your original lease. Ask a qualified attorney about legal questions.
 
 ## Privacy
 
-[Write only what is true. Cover: which AI provider processes the text, that personal details are removed first, who can see your file, how long you keep it, and how you delete it. Check the provider's current data-use terms before you publish this.]
+Before submitting a document, customers will be informed of the AI service used to assist with document processing, the personal information removed before processing, who can access their documents, how long documents are retained, and how deletion requests are handled.
+
+[Before you publish: write the actual answers to those five points (provider name, what is removed, who has access, retention period, how to request deletion) and show them next to the upload step. Check the AI provider's current data-use terms.]
