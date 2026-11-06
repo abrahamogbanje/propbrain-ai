@@ -15,5 +15,5 @@ This repo holds tools for a lease-report service. It contains synthetic data onl
 - Read or write outside this repository folder.
 
 ## Facts to keep consistent
-- Price $19 per lease (introductory), delivery within 48 hours after a complete, readable lease, English-language US residential leases up to 20 pages, no state-specific legal analysis.
+- Price $19 per lease (introductory), delivery within 48 hours after a complete, readable lease, English-language US residential leases up to 30 pages, no state-specific legal analysis.
 - The service summarizes what the lease says. It does not give legal advice.
