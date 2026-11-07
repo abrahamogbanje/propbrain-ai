@@ -44,7 +44,7 @@ You can. This is the checked version: one clean report, every item tied to its p
 
 **Delivery:** Receive your human-checked lease report and calendar file within 48 hours after we receive your complete, readable lease.
 
-**Accepted documents:** English-language US residential leases of up to 20 pages. All contractual summaries are based on the document supplied. State-specific legal analysis is not included.
+**Accepted documents:** English-language US residential leases of up to 30 pages. All contractual summaries are based on the document supplied. State-specific legal analysis is not included in the report.
 
 **Refund policy:** You may request a full refund before document processing begins. If PropBrain cannot deliver the agreed report, you will receive a full refund.
 
