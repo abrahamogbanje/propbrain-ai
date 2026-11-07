@@ -69,8 +69,11 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 /* Navigation */
 .nav { position: sticky; top: 0; z-index: 20; background: var(--nav-bg); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
 .nav-inner { display: flex; align-items: center; gap: 28px; min-height: 68px; }
-.logo { display: inline-flex; align-items: center; gap: 10px; color: var(--fg); font: 800 1.2rem/1 var(--display); letter-spacing: -.015em; text-decoration: none; }
-.logo svg { flex: none; color: var(--accent); }
+.logo { display: inline-flex; flex: none; border-radius: 8px; text-decoration: none; }
+/* Shows only the logo from assets/propbrain-logo.jpeg (a 512px square), cropped to x 12-500, y 140-345.
+   The white background keeps the JPEG looking intentional in dark mode. */
+.logo-crop { position: relative; display: block; height: 54px; aspect-ratio: 488 / 205; overflow: hidden; border-radius: 8px; background: #fff; }
+.logo-crop img { position: absolute; left: -2.459%; top: -68.293%; width: 104.918%; max-width: none; height: auto; }
 .nav-links { display: flex; align-items: center; gap: 26px; margin-left: auto; }
 .nav-links a:not(.btn) { color: var(--muted); font-weight: 600; font-size: .98rem; text-decoration: none; }
 .nav-links a:not(.btn):hover, .nav-links a[aria-current="page"]:not(.btn) { color: var(--fg); }
