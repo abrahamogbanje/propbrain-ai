@@ -2,8 +2,8 @@
 var PROPBRAIN = {
   // Lemon Squeezy checkout for one lease. Leave empty to send the Single button to email instead.
   singleCheckoutUrl: "https://propbrainai.lemonsqueezy.com/checkout/buy/69ac4bd6-02af-47e8-a9ee-01b2ef952767",
-  // Paste the 5-lease pack checkout link here once it exists. Until then the Pack button orders by email.
-  packCheckoutUrl: "",
+  // Lemon Squeezy checkout for the 5-lease pack. Leave empty to send the Pack button to email instead.
+  packCheckoutUrl: "https://propbrainai.lemonsqueezy.com/checkout/buy/98496ba0-a455-4615-9e36-715f38886e2c",
   // Shown on the Pack card. Only say "Most popular" once real sales show it.
   packBadge: "Best value",
   email: "propbrainai@gmail.com",
@@ -54,10 +54,14 @@ var PROPBRAIN = {
     }
   }
   var pack = document.getElementById("buy-pack");
-  if (pack && C.packCheckoutUrl) {
-    pack.href = C.packCheckoutUrl;
-    pack.textContent = "Buy the 5-lease pack";
-    document.getElementById("pack-note").textContent = "Secure checkout on Lemon Squeezy.";
+  if (pack) {
+    if (C.packCheckoutUrl) {
+      pack.href = C.packCheckoutUrl;
+    } else {
+      pack.href = mailto("PropBrain 5-lease pack order");
+      pack.textContent = "Order the 5-lease pack by email";
+      document.getElementById("pack-note").textContent = "We will reply with next steps.";
+    }
   }
   var badge = document.getElementById("pack-badge");
   if (badge) badge.textContent = C.packBadge;
