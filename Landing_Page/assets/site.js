@@ -1,0 +1,117 @@
+/* PropBrain site settings and small page behaviours. The pages still work without this file. */
+var PROPBRAIN = {
+  // Lemon Squeezy checkout for one lease. Leave empty to send the Single button to email instead.
+  singleCheckoutUrl: "https://propbrainai.lemonsqueezy.com/checkout/buy/69ac4bd6-02af-47e8-a9ee-01b2ef952767",
+  // Paste the 5-lease pack checkout link here once it exists. Until then the Pack button orders by email.
+  packCheckoutUrl: "",
+  // Shown on the Pack card. Only say "Most popular" once real sales show it.
+  packBadge: "Best value",
+  email: "propbrainai@gmail.com",
+
+  // Real data only: leave these empty and the page shows nothing in their place.
+  // Testimonial: { quote: "...", name: "...", role: "..." } with the customer's permission.
+  testimonials: [],
+  // Metric: { value: "...", label: "..." } taken from docs/validation_log.md.
+  metrics: []
+};
+
+(function () {
+  var C = PROPBRAIN;
+
+  function mailto(subject) {
+    return "mailto:" + C.email + "?subject=" + encodeURIComponent(subject);
+  }
+
+  // Mobile navigation
+  var toggle = document.querySelector(".nav-toggle");
+  var links = document.getElementById("nav-links");
+  if (toggle && links) {
+    var closeMenu = function () {
+      links.classList.remove("open");
+      toggle.setAttribute("aria-expanded", "false");
+    };
+    toggle.addEventListener("click", function () {
+      var open = links.classList.toggle("open");
+      toggle.setAttribute("aria-expanded", String(open));
+    });
+    links.addEventListener("click", function (e) {
+      if (e.target.closest("a")) closeMenu();
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") closeMenu();
+    });
+  }
+
+  // Pricing buttons
+  var single = document.getElementById("buy-single");
+  if (single) {
+    if (C.singleCheckoutUrl) {
+      single.href = C.singleCheckoutUrl;
+    } else {
+      single.href = mailto("PropBrain single lease report order");
+      single.textContent = "Order by email";
+      document.getElementById("single-note").textContent = "We will reply with next steps.";
+    }
+  }
+  var pack = document.getElementById("buy-pack");
+  if (pack && C.packCheckoutUrl) {
+    pack.href = C.packCheckoutUrl;
+    pack.textContent = "Buy the 5-lease pack";
+    document.getElementById("pack-note").textContent = "Secure checkout on Lemon Squeezy.";
+  }
+  var badge = document.getElementById("pack-badge");
+  if (badge) badge.textContent = C.packBadge;
+
+  // Copy the order email
+  var copy = document.getElementById("copy-email");
+  var email = document.getElementById("order-email");
+  if (copy && email) {
+    copy.hidden = false;
+    copy.addEventListener("click", function () {
+      function done() {
+        copy.textContent = "Copied";
+        setTimeout(function () { copy.textContent = "Copy"; }, 1500);
+      }
+      function select() {
+        var range = document.createRange();
+        range.selectNodeContents(email);
+        var sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(C.email).then(done, select);
+      } else {
+        select();
+      }
+    });
+  }
+
+  // Social proof: stays hidden until real entries are added above
+  function make(tag, className, text) {
+    var el = document.createElement(tag);
+    if (className) el.className = className;
+    if (text) el.textContent = text;
+    return el;
+  }
+  var metrics = document.getElementById("metrics");
+  if (metrics && C.metrics.length) {
+    C.metrics.forEach(function (m) {
+      var box = make("div", "metric");
+      box.appendChild(make("b", "", m.value));
+      box.appendChild(make("span", "", m.label));
+      metrics.appendChild(box);
+    });
+    metrics.hidden = false;
+  }
+  var testimonials = document.getElementById("testimonials");
+  if (testimonials && C.testimonials.length) {
+    C.testimonials.forEach(function (t) {
+      var fig = make("figure", "testimonial");
+      fig.appendChild(make("blockquote", "", t.quote));
+      fig.appendChild(make("figcaption", "", t.name + (t.role ? ", " + t.role : "")));
+      testimonials.appendChild(fig);
+    });
+    testimonials.hidden = false;
+  }
+})();
