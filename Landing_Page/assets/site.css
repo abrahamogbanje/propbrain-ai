@@ -245,6 +245,11 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .contact-warning b { font-weight: 600; }
 .contact-back { margin-block: 28px 88px; }
 
+/* Success mark at the top of the thank-you page */
+.success-badge { display: flex; flex-direction: column; align-items: center; gap: 10px; color: var(--ok); font: 700 1.05rem/1.2 var(--display); }
+.success-icon { display: grid; place-items: center; width: 64px; height: 64px; border: 2px solid var(--ok); border-radius: 50%; background: var(--ok-bg); }
+.success-badge + h1 { margin-top: 18px; }
+
 /* Payment success overlay (thank-you page). Base styles are the finished look, so it still reads with animations off. */
 .pay-overlay { --pay: 52, 211, 153; position: fixed; inset: 0; z-index: 50; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 24px; background: rgb(5, 18, 15); text-align: center; transition: opacity .35s ease; }
 .pay-overlay.closing { opacity: 0; pointer-events: none; }
