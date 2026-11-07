@@ -245,6 +245,26 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .contact-warning b { font-weight: 600; }
 .contact-back { margin-block: 28px 88px; }
 
+/* Payment success overlay (thank-you page). Base styles are the finished look, so it still reads with animations off. */
+.pay-overlay { --pay: 52, 211, 153; position: fixed; inset: 0; z-index: 50; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 24px; background: rgb(5, 18, 15); text-align: center; transition: opacity .35s ease; }
+.pay-overlay.closing { opacity: 0; pointer-events: none; }
+.pay-mark { position: relative; display: grid; place-items: center; width: 160px; height: 160px; margin-bottom: 14px; }
+.pay-mark > span { grid-area: 1 / 1; border-radius: 50%; }
+.pay-glow { width: 160px; height: 160px; background: radial-gradient(circle, rgba(var(--pay), .22) 0%, transparent 70%); animation: pay-pulse 1.6s ease-in-out infinite; }
+.pay-ring { width: 110px; height: 110px; border: 1px solid rgba(var(--pay), .2); background: rgba(var(--pay), .04); animation: pay-pop .45s cubic-bezier(.34, 1.56, .64, 1) .05s both; }
+.pay-circle { display: grid; place-items: center; width: 96px; height: 96px; border: 2px solid rgba(var(--pay), .75); background: rgba(var(--pay), .1); box-shadow: 0 0 40px rgba(var(--pay), .35); animation: pay-pop .4s cubic-bezier(.34, 1.56, .64, 1) both; }
+.pay-check { stroke: rgb(var(--pay)); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; animation: pay-draw .45s ease-out .15s both; }
+.pay-title { color: rgba(var(--pay), .95); font: 800 clamp(1.5rem, 6vw, 2.1rem)/1.15 var(--display); letter-spacing: .14em; text-transform: uppercase; text-shadow: 0 0 30px rgba(var(--pay), .5), 0 0 60px rgba(var(--pay), .2); animation: pay-rise .35s ease-out .3s both; }
+.pay-sub { color: rgba(var(--pay), .8); font: 500 .75rem/1.4 var(--mono); letter-spacing: .24em; text-transform: uppercase; animation: pay-fade .35s ease-out .5s both; }
+.pay-continue { min-height: 44px; margin-top: 18px; padding: 8px 22px; border: 1px solid rgba(var(--pay), .5); border-radius: 10px; background: transparent; color: rgb(var(--pay)); font: 600 .95rem/1 var(--body); cursor: pointer; animation: pay-fade .35s ease-out .9s both; }
+.pay-continue:hover { background: rgba(var(--pay), .12); }
+.pay-continue:focus-visible { outline-color: rgb(var(--pay)); }
+@keyframes pay-pulse { 0%, 100% { transform: scale(1); opacity: .45; } 50% { transform: scale(1.5); opacity: 1; } }
+@keyframes pay-pop { from { transform: scale(0); opacity: 0; } }
+@keyframes pay-draw { from { stroke-dashoffset: 1; opacity: 0; } to { stroke-dashoffset: 0; opacity: 1; } }
+@keyframes pay-rise { from { transform: translateY(16px); opacity: 0; } }
+@keyframes pay-fade { from { opacity: 0; } }
+
 /* Layout changes */
 @media (max-width: 960px) {
   .hero { grid-template-columns: minmax(0, 1fr); gap: 48px; padding-block: 48px 64px; }

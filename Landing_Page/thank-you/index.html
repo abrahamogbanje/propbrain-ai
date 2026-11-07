@@ -13,6 +13,18 @@
 <link rel="stylesheet" href="../assets/site.css">
 </head>
 <body>
+<div class="pay-overlay" id="pay-overlay" role="status" hidden>
+  <div class="pay-mark" aria-hidden="true">
+    <span class="pay-glow"></span>
+    <span class="pay-ring"></span>
+    <span class="pay-circle">
+      <svg width="44" height="44" viewBox="0 0 44 44" fill="none"><path class="pay-check" d="M10 22l9 9 15-18" pathLength="1"/></svg>
+    </span>
+  </div>
+  <p class="pay-title">Payment successful</p>
+  <p class="pay-sub">Thank you for your order</p>
+  <button class="pay-continue" id="pay-continue" type="button">Continue</button>
+</div>
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav">
   <div class="wrap nav-inner">

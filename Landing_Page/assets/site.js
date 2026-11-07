@@ -66,6 +66,30 @@ var PROPBRAIN = {
   var badge = document.getElementById("pack-badge");
   if (badge) badge.textContent = C.packBadge;
 
+  // Payment success overlay: closes by itself, or with Continue, a click or Escape
+  var overlay = document.getElementById("pay-overlay");
+  if (overlay) {
+    var closed = false;
+    var timer;
+    var closeOverlay = function () {
+      if (closed) return;
+      closed = true;
+      clearTimeout(timer);
+      document.removeEventListener("keydown", onOverlayKey);
+      overlay.classList.add("closing");
+      document.body.style.overflow = "";
+      setTimeout(function () { overlay.hidden = true; }, 400);
+    };
+    var onOverlayKey = function (e) {
+      if (e.key === "Escape") closeOverlay();
+    };
+    overlay.hidden = false;
+    document.body.style.overflow = "hidden";
+    overlay.addEventListener("click", closeOverlay);
+    document.addEventListener("keydown", onOverlayKey);
+    timer = setTimeout(closeOverlay, 3500);
+  }
+
   // Copy the order email
   var copy = document.getElementById("copy-email");
   var email = document.getElementById("order-email");
