@@ -13,7 +13,7 @@ Never promise more than you actually do. Tenant names, addresses and lease terms
 
 ## Who processes the text (disclose these to customers)
 - AI provider: [FILL: name, plan, whether the plan trains on inputs, retention] (re-check its terms before each launch)
-- Payment provider: Lemon Squeezy
+- Payment provider: Paddle
 - Email provider: Gmail
 - Only redacted text goes to the AI provider. `redact.py confirm` records that a human read it.
 
