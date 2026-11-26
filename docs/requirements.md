@@ -11,6 +11,7 @@ Status: Draft. Decisions marked `[DECIDE]` remain open. Customer-facing proposal
 |---|---|
 | 2026-11-22 | Draft v2: automated cross-model verification, shadow-mode rollout, landing-page upload and Paddle flow, and associated security and validation requirements. |
 | 2026-11-22 | Upload on landing page decided. |
+| 2026-11-26 | Added architecture gaps to sections 11 and 12: backend host, order-state store, page-image privacy conflict with SEC-4, and processor data terms. No requirement text changed. |
 
 ## 1. Service
 
@@ -129,6 +130,10 @@ Do not mark a verifier model as selected before testing. Selection criteria: dif
 - Storage provider: select and review its terms.
 - Modal/model/data-handling terms and paid-service licences: verify before approval.
 - Public proposals SVC-8, REP-9 and REP-10: owner approval before publication.
+- Backend host (WEB-6): choose where the upload, pre-check, payment-notification and routing code runs. It handles customer data, so it lives in the private repository, never in the public site repository. [DECIDE]
+- Order-state store: choose where each order's status (paid, redacted, confirmed, flagged, delivered) and timing records are kept. [DECIDE]
+- Page images versus SEC-4: ACC-4 has the verifier read the original page image, but SEC-4 and the disclosure say only redacted text goes to a model. Page images contain unredacted names and addresses. Either redact the images before the verifier sees them, or decide that the self-hosted verifier may see originals and disclose that to customers before upload. Decide before building the verifier step. [DECIDE]
+- Processor terms: self-hosted models still run on a third party's infrastructure (Modal), as do storage and the backend host. SEC-9 covers reviewing each one's data terms; record the outcome here.
 
 ## 12. Open risks
 
@@ -140,4 +145,7 @@ Do not mark a verifier model as selected before testing. Selection criteria: dif
 - A 30-page lease with addenda may need chunking by page.
 - Leases are stored before redaction; tenants’ personal data is involved; legal advice is needed on data-protection duties.
 - Storage provider not yet chosen.
+- The backend host and the order-state store are not chosen; the paid flow cannot run end to end until they are.
+- The verifier design may send unredacted page images to a model, which conflicts with SEC-4 as written.
+- Repository split: the public site repository must hold only deployable static files; operational notes (launch notes, payout and fee details) and all pipeline code stay in the private repository.
 
