@@ -11,6 +11,7 @@ Status: Draft. Decisions marked `[DECIDE]` remain open. Customer-facing proposal
 |---|---|
 | 2026-11-22 | Draft v2: automated cross-model verification, shadow-mode rollout, landing-page upload and Paddle flow, and associated security and validation requirements. |
 | 2026-11-22 | Upload on landing page decided. |
+| 2026-11-26 | Added PAY-3a: email intake is a documented interim until the upload backend exists. |
 | 2026-11-26 | Added architecture gaps to sections 11 and 12: backend host, order-state store, page-image privacy conflict with SEC-4, and processor data terms. No requirement text changed. |
 
 ## 1. Service
@@ -62,6 +63,7 @@ The existing refund policy is a full refund requested before document processing
 | PAY-1 | MUST | Take payments through Paddle as merchant of record. |
 | PAY-2 | MUST | Before launch, obtain written confirmation from Paddle that Nigeria is supported for sellers and payouts work to the owner’s account; selling an automated, AI-assisted lease-summary report is allowed under its Acceptable Use Policy (including classification when a person reviews flagged items); fees; refund handling and fit with the refund policy in section 4; customer data stored; and account/website review timing. |
 | PAY-3 | MUST | **DECIDED:** customers upload the lease on the landing page, not by email. Flow: consent notice (SVC-5 content) → PDF upload to private storage → automatic pre-check (type, size, no more than 30 pages, not password-protected, readable text; image-only PDFs are declined with a message explaining how to get a text PDF) → Paddle checkout with the order reference attached → payment notification starts processing. Delete unpaid uploads after 24 hours. |
+| PAY-3a | MUST | **Interim, DECIDED 2026-11-26:** until the upload backend (TOOL-13) exists, leases arrive by email attachment, under the safeguards in `docs/data_handling.md`. This is temporary; PAY-3 remains the target flow. Remove this row when the upload goes live. |
 | PAY-4 | MUST | WEB-4 is satisfied only when `paymentUrl` is set to the Paddle checkout link and the privacy answers are written. |
 
 ## 6. Flag triggers
