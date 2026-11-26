@@ -10,9 +10,9 @@
 
 ## Page and payment
 
-- One page is enough (Carrd or similar). Button goes to a payment link; after payment, send the buyer to a form with a file upload and an email field.
-- **Payouts from Nigeria.** The Lemon Squeezy docs list Nigeria under bank payouts (page undated; check again before relying on it). Per its "getting paid" page, sales are held 13 days, payouts run on the 14th and 28th, and the minimum payout is $50. So the first money may arrive weeks after the first sale. The signal you are testing is the sale, not the payout.
-- **Not verified:** whether Lemon Squeezy allows selling a service like this (read its prohibited-items rules first), what it charges (a competitor's review suggested about 5% + 50 cents; check its pricing page), and whether Stripe is available to you directly.
+- Payments go through Paddle as merchant of record (PAY-1). Customers upload the lease on the site, then pay at Paddle checkout with the order reference attached (PAY-3). Until Paddle is approved, the site takes orders by email only and has no checkout link.
+- **Not verified (PAY-2):** that Paddle accepts sellers from Nigeria and pays out to your account, that selling an automated, AI-assisted lease-summary report is allowed under its Acceptable Use Policy (including when a person reviews flagged items), its fees, how its refund handling fits your refund policy, what customer data it stores, and how long account and website review takes. Get this in writing before launch.
+- The earlier Lemon Squeezy notes (13-day payout hold, payouts on the 14th and 28th, $50 minimum) no longer apply. Lemon Squeezy is not the provider.
 - Know your net: at $19, subtract fees before judging the economics.
 
 ## The one number
