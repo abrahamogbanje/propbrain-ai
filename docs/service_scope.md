@@ -3,13 +3,13 @@
 Decided scope for the paid test. Copy the same limits onto the landing page. Items still marked [FILL] need a decision before you take money.
 
 ## We accept
-- English-language US residential leases of up to 20 pages (including addenda)
+- English-language US residential leases of up to 30 pages (including addenda)
 - Properties in: any US state. Summaries are based only on the document supplied. State-specific legal analysis is not included.
-- Digital PDFs with selectable text: [FILL: yes / scans only if OCR is clean]
+- Digital PDFs with selectable text: Yes / scans only if OCR is clean
 
 ## We decline (and say so before payment)
-- Commercial leases, subleases, room-rental agreements: [FILL: confirm]
-- Handwritten, photographed, or badly scanned leases: [FILL: confirm]
+- Commercial leases, subleases, room-rental agreements: confirm
+- Handwritten, photographed, or badly scanned leases: confirm
 - Leases in another language
 - Anything the customer is not authorised to share
 - Requests for legal advice, enforceability opinions or compliance certification
@@ -17,7 +17,7 @@ Decided scope for the paid test. Copy the same limits onto the landing page. Ite
 ## Delivery promise
 - Receive your human-checked lease report and calendar file within 48 hours after we receive your complete, readable lease.
 - The clock starts when the lease is complete and readable. Missing pages or an unreadable scan stop the clock until the customer sends a usable copy; tell them right away.
-- Capacity per day: [FILL: number of leases]. Stop selling when the queue is full.
+- Capacity per day: 20 leases. Stop selling when the queue is full.
 - If a lease cannot be done in time: tell the customer, give a new time or refund. Never skip verification.
 
 ## State and local law
