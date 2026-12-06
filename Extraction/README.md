@@ -25,6 +25,17 @@
 
 Save the JSON, then follow `SOP/processing_workflow.md`. Always run `check_quotes.py` against the same redacted text you sent. It catches invented text and wrong page numbers, but not misread numbers: you still check every date and amount against the original page.
 
+## Running the prompt through an API
+
+`scripts/run_extraction.py` automates the manual steps above for the fictional lease. It sends the system prompt and message template to an OpenAI-compatible chat API, checks the reply with the same rules as `check_quotes.py`, asks once more if the reply is invalid, scores the result with `score_extraction.py --raw`, times each call, and writes `summary.md`.
+
+```bash
+cp .env.example .env        # then fill in LLM_API_KEY, LLM_MODEL and LLM_BASE_URL (never commit .env)
+python3 scripts/run_extraction.py Sample_Leases/fictional_lease.txt --runs 3
+```
+
+It refuses any input that is not inside `Sample_Leases/` or a redacted file confirmed with `redact.py confirm`, so real lease text cannot be sent by accident. Quote the numbers from `summary.md` as measured results for the fictional lease only. They say nothing about real leases.
+
 ## Improving the prompt
 
 Score every change against the fictional lease so you can see whether it got better or worse:
